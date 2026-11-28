@@ -13,3 +13,6 @@ set("n", "//", "<cmd>nohl<CR>", { desc = "tirar o highlight da busca" })
 
 -- vim.keymap.set("x", "p", [["_dP]], { noremap = true, silent = true })
 -- vim.keymap.set("x", "P", [["_dP]], { noremap = true, silent = true })
+vim.keymap.set("n", "<leader>tt", function()
+	require("config.theme-cycle").escolher()
+end, { desc = "Escolher tema" })

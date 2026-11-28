@@ -75,9 +75,8 @@ local function ensure_pt_spell()
 			{ title = "Sucesso" }
 		)
 
-		-- Força o recarregamento do spellcheck no buffer atual
+		-- Recarrega o idioma sem ligar o spellcheck
 		vim.schedule(function()
-			vim.opt.spell = true
 			vim.opt.spelllang = { "en", "pt" } -- Usa 'pt' pois o arquivo é pt.utf-8.spl
 		end)
 	end
@@ -85,6 +84,25 @@ end
 
 -- Executa a verificação na inicialização
 ensure_pt_spell()
+
+-- O LazyVim liga o spell em markdown, gitcommit etc.; mantém só o wrap
+-- Este arquivo pode rodar antes ou depois dos padrões do LazyVim: cobre os dois casos
+local function remove_wrap_spell()
+	pcall(vim.api.nvim_del_augroup_by_name, "lazyvim_wrap_spell")
+end
+remove_wrap_spell()
+vim.api.nvim_create_autocmd("User", {
+	pattern = "LazyVimAutocmdsDefaults",
+	callback = remove_wrap_spell,
+})
+vim.api.nvim_create_autocmd("FileType", {
+	group = vim.api.nvim_create_augroup("user_wrap", { clear = true }),
+	pattern = { "text", "plaintex", "typst", "gitcommit", "markdown" },
+	callback = function()
+		vim.opt_local.wrap = true
+	end,
+})
+
 vim.api.nvim_create_autocmd("VimLeavePre", {
 	callback = function()
 		pcall(function()
