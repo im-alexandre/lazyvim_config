@@ -7,14 +7,54 @@ return {
 		picker = {
 			sources = {
 				explorer = {
+					layout = { layout = { width = 32, min_width = 32 } },
 					win = {
 						list = {
 							wo = {
 								number = true,
 								relativenumber = true,
+								numberwidth = 2,
 							},
 						},
 					},
+				},
+				keymaps = {
+					plugs = false,
+					layout = {
+						preset = "vertical",
+						fullscreen = false,
+						hidden = { "preview" },
+					},
+					format = function(item)
+						local k = item.item
+						local align = Snacks.picker.util.align
+
+						local modes = {
+							n = "NORMAL",
+							i = "INSERT",
+							v = "VISUAL",
+							x = "VISUAL",
+							o = "OPERATOR",
+							c = "COMMAND",
+							t = "TERMINAL",
+							s = "SELECT",
+						}
+
+						return {
+							{
+								align(modes[k.mode] or k.mode, 10),
+								"SnacksPickerKeymapMode",
+							},
+							{
+								align(Snacks.util.normkey(k.lhs), 24),
+								"SnacksPickerKeymapLhs",
+							},
+							{
+								k.desc or k.rhs or "Lua callback",
+								"SnacksPickerDesc",
+							},
+						}
+					end,
 				},
 			},
 			win = {

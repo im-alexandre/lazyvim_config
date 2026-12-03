@@ -16,6 +16,9 @@ return {
 		"neovim/nvim-lspconfig",
 		lazy = false,
 		opts = {
+			inlay_hints = {
+				exclude = { "vue", "python" },
+			},
 			servers = {
 				pyright = {
 					enabled = false,
@@ -43,6 +46,12 @@ return {
 								autoImportCompletions = true,
 								diagnosticMode = "openFilesOnly",
 								typeCheckingMode = "standard",
+								inlayHints = {
+									variableTypes = false, -- FUNCOES: dict[...]
+									functionReturnTypes = false, -- -> str | None
+									genericTypes = false,
+									callArgumentNames = true,
+								},
 							},
 						},
 					},

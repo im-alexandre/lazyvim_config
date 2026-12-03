@@ -25,9 +25,6 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 })
 vim.api.nvim_command('command! CiQuote execute "normal ci" | :stopinsert"')
 
--- Dicionários de spell ficam em stdpath("data")/site/spell. Não baixe arquivos
--- durante a inicialização: além de atrasar o editor, uma falha causava tentativas
--- repetidas em toda abertura. Instale pt.utf-8.spl uma vez nesse diretório.
 vim.api.nvim_create_autocmd("VimLeavePre", {
 	callback = function()
 		pcall(function()
