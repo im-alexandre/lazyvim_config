@@ -7,6 +7,7 @@ return {
 			transparent_mode = false, -- 🔥 ativa modo transparente do próprio gruvbox
 			contrast = "hard", -- opções: "hard", "medium", "soft"
 			config = function()
+				vim.o.background = "dark"
 				vim.cmd.colorscheme("gruvbox")
 			end,
 		},

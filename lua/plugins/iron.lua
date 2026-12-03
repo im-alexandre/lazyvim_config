@@ -14,12 +14,32 @@ return {
 						format = common.bracketed_paste_python,
 						block_dividers = { "# %%", "#%%" },
 					},
+					-- Shell scripts: o Neovim pode marcar o arquivo como sh, bash ou zsh
+					sh = {
+						command = { "bash" },
+						block_dividers = { "# %%", "#%%" },
+					},
+					bash = {
+						command = { "bash" },
+						block_dividers = { "# %%", "#%%" },
+					},
+					zsh = {
+						command = { "zsh" },
+						block_dividers = { "# %%", "#%%" },
+					},
+					-- PowerShell
+					ps1 = {
+						command = { vim.g.power, "-NoLogo" },
+						block_dividers = { "# %%", "#%%" },
+					},
 				},
-				-- IPython num split vertical à direita, ocupando 40% da largura
-				repl_open_cmd = view.split.vertical.botright(0.4),
+				-- REPL num split vertical à direita, ocupando 40% da largura
+				repl_open_cmd = view.split.botright(0.4),
+				-- repl_open_cmd = "vertical botright 80 split",
 			},
 			keymaps = {
-				toggle_repl = "<space>I", -- abre/fecha o IPython
+				toggle_repl = "<space>rr", -- abre/fecha o REPL
+				restart_repl = "<space>rR",
 				visual_send = "<space>sc", -- manda a seleção visual
 				send_motion = "<space>sc", -- manda um motion (ex: <space>sc + ip)
 				send_line = "<space>sl",

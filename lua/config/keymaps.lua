@@ -16,3 +16,20 @@ set("n", "//", "<cmd>nohl<CR>", { desc = "tirar o highlight da busca" })
 vim.keymap.set("n", "<leader>tt", function()
 	require("config.theme-cycle").escolher()
 end, { desc = "Escolher tema" })
+
+keymapsLayout = function()
+	local presets = vim.tbl_keys(require("snacks.picker.config.layouts"))
+	table.sort(presets)
+
+	vim.ui.select(presets, { prompt = "Selecione o layout" }, function(preset)
+		if preset then
+			Snacks.picker.keymaps({
+				layout = { preset = preset },
+			})
+		end
+	end)
+end
+
+-- vim.api.nvim_create_user_command("KeymapsLayout", keymapsLayout, {})
+
+vim.keymap.set("n", "<leader>skp", keymapsLayout)
