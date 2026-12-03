@@ -3,8 +3,6 @@ return {
 		"iamcco/markdown-preview.nvim",
 
 		init = function()
-			vim.g.mkdp_markdown_css = vim.fn.stdpath("config") .. "/markdown-preview.css"
-
 			vim.g.mkdp_page_title = "${name}"
 			vim.g.mkdp_preview_options = {
 				mkit = {},
