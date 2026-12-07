@@ -1,0 +1,6 @@
+name: lua
+channels:
+  - conda-forge
+dependencies:
+  - jupyter_console
+  - xeus-lua

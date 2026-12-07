@@ -9,6 +9,16 @@ return {
 			config = {
 				scratch_repl = true,
 				repl_definition = {
+					lua = {
+						command = {
+							vim.fn.expand("~/AppData/Local/anaconda3/envs/lua/Scripts/jupyter.exe"),
+							"console",
+							"--kernel",
+							"xlua",
+						},
+						format = require("iron.fts.common").bracketed_paste,
+						block_dividers = { "-- %%", "--%%" },
+					},
 					python = {
 						command = { "ipython", "--no-autoindent" },
 						format = common.bracketed_paste_python,
